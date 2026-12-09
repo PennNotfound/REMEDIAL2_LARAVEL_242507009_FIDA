@@ -7,7 +7,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/', [PaketController::class, 'index'])->name('paket.home');
+Route::get('/paket', [PaketController::class, 'index'])->name('paket.home');
 Route::get('/paket', [PaketController::class, 'index'])->name('paket.index');
 Route::get('/paket/tambah', [PaketController::class, 'tambah'])->name('paket.tambah');
 Route::post('/paket/simpan', [PaketController::class, 'simpan'])->name('paket.simpan');

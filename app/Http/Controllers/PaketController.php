@@ -15,7 +15,7 @@ class PaketController extends Controller
 
     public function tambah()
     {
-        return view('paket.tambah');
+        return view('paket.tambah'); 
     }
 
     public function simpan(Request $request)
