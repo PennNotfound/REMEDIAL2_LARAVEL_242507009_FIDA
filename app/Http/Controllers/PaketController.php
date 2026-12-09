@@ -10,20 +10,30 @@ class PaketController extends Controller
     public function index()
     {
         $pakets = Paket::all();
-        return view('paket.index', compact('pakets'));
+        return view('index', compact('pakets'));
+
+        $pakets = Paket::orderBy('id_paket', 'desc')->get();
+
+        $totalPaket = Paket::count();
+        $paketDiproses = Paket::where('status', 'Diproses')->count();
+
+        return view('paket.index', compact('pakets', 'totalPaket', 'paketDiproses'));
     }
 
     public function tambah()
     {
-        return view('paket.tambah'); 
+        return view('tambah'); 
     }
 
     public function simpan(Request $request)
     {
         $request->validate([
-            'nama_paket' => 'required|string|max:255',
-            'harga'      => 'required|numeric',
-            'deskripsi'  => 'nullable|string',
+        'kode_resi'     => 'required|max:20|unique:tb_paket,kode_resi',
+        'nama_pengirim' => 'required|max:100',
+        'tujuan_kota'   => 'required|max:100',
+        'berat_kg'      => 'required|integer|min:1',
+        'tanggal_kirim' => 'required|date',
+        'status'        => 'required|in:Diproses,Terkirim',
         ]);
 
         Paket::create($request->all());
@@ -39,3 +49,4 @@ class PaketController extends Controller
         return redirect('/paket')->with('success', 'Data paket berhasil dihapus!');
     }
 }
+

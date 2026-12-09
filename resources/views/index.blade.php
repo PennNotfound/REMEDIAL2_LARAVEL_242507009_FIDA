@@ -163,9 +163,13 @@
         </div>
 
         <!-- Tampilkan alert ini hanya jika ada session('success') -->
-        <div class="alert-success">
-            Pesan notifikasi sukses ditampilkan di sini.
-        </div>
+            @if (session('success'))
+    <div class="alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
+
 
         <div class="summary-cards">
             <div class="card-stat">
@@ -193,28 +197,30 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ( as )
-                    <!-- Ganti baris contoh di bawah ini dengan @foreach dari database -->
-                    <tr>
-                        <td>1</td>
-                        <td><strong>KLT-001</strong></td>
-                        <td>Andi Pratama</td>
-                        <td>Bandung</td>
-                        <td>3 Kg</td>
-                        <td>2026-12-07</td>
-                        <td><span class="badge badge-diproses">Diproses</span></td>
-                        <td>
-                            <form action="/paket/hapus/1" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data paket ini?')">
-                                @csrf
-                                <button type="submit" class="btn-delete">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
+    @foreach ($pakets as $paket)
+        <tr>
+            <td>{{ $loop->iteration }}</td>
+            <td><strong>{{ $paket->kode_resi }}</strong></td>
+            <td>{{ $paket->nama_pengirim }}</td>
+            <td>{{ $paket->tujuan_kota }}</td>
+            <td>{{ $paket->berat_kg }} Kg</td>
+            <td>{{ $paket->tanggal_kirim }}</td>
+            <td><span class="badge badge-diproses">{{ $paket->status }}</span></td>
+            <td>
+                <form action="/paket/hapus/{{ $paket->id_paket }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-delete">Hapus</button>
+                </form>
+            </td>
+        </tr>
+    @endforeach
+</tbody>
+
             </table>
         </div>
     </div>
 
 </body>
 </html>
+
