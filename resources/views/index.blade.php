@@ -163,22 +163,18 @@
         </div>
 
         <!-- Tampilkan alert ini hanya jika ada session('success') -->
-            @if (session('success'))
-    <div class="alert-success">
-        {{ session('success') }}
-    </div>
-@endif
-
-
+        <div class="alert-success">
+            Pesan notifikasi sukses ditampilkan di sini.
+        </div>
 
         <div class="summary-cards">
             <div class="card-stat">
                 <h4>Total Data Paket</h4>
-                <div class="value">0 Paket</div>
+                <div class="value">2 Paket</div>
             </div>
             <div class="card-stat">
                 <h4>Paket Masih Diproses</h4>
-                <div class="value">0 Paket</div>
+                <div class="value">2 Paket</div>
             </div>
         </div>
 
@@ -196,6 +192,7 @@
                         <th>Aksi</th>
                     </tr>
                 </thead>
+                <tbody>
                 <tbody>
     @foreach ($pakets as $paket)
         <tr>
@@ -215,12 +212,13 @@
             </td>
         </tr>
     @endforeach
-</tbody>
-
+    </tbody>
+                </tbody>
             </table>
         </div>
     </div>
 
 </body>
 </html>
+
 
